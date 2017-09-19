@@ -29,5 +29,8 @@ To handle all of the necessary user interactions needed to log into a Realm Obje
 * `LoginFormValidation` - A model class conforming to `LoginCredentialsValidationProtocol`, this object can be overridden by third party objects that can control the validation of user input. The main reasoning behind this is to provide an easy way to provide custom validation rules for credentials (eg, if passwords require a certain number of numbers or special characters).
 * `LoginViewControllerTransitioning` - A class that conforms to `UIViewControllerAnimatedTransitioning`, it handles all of the set-up logic and animation when presenting `LoginViewController`. This manages the custom presentation animation where the table slides up, while the background fades out.
 
+## External Dependencies
 
+* `TORoundedTableView` - A third party library by Tim Oliver, this library overrides `UITableView` and makes it behave like it does in Settings.app, with rounded corners. This allows the cells of `LoginViewController` to be placed in the middle of the screen when shown on iPads, without being stretched edge-to-edge. The library was recently updated to work properly on iOS 11, including iPhone X.
+* `Realm` - Realm LoginKit only imports the Objective-C version of Realm. This is because the library has been specifically designed and developed to also work in Objective-C based apps, of which importing RealmSwift would be an unwieldy dependency.
 
